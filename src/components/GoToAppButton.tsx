@@ -2,13 +2,14 @@
 
 import { supabase } from "@/utils/supabase/client"
 import { useRouter } from "next/navigation"
+import { useAuth } from "@/context/AuthContext"
 
 export default function GoToAppButton() {
   const router = useRouter()
+  const user = useAuth()
 
-  const handleClick = async () => {
-    const { data } = await supabase.auth.getSession()
-    if (data.session) {
+  const handleClick = () => {
+    if (user) {
       router.push("/app")
     } else {
       router.push("/signup")
